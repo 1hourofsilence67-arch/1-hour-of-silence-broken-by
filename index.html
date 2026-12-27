@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>1 hour of silence broken by</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/almacenamiento.js" defer></script>
+    <script src="js/reproductor.js" defer></script>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+    <main class="aplicacion">
+        <header class="cabecera">
+            <div class="marca" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div>
+                <h1>1 hour of silence broken by</h1>
+                <p>Silence interrupted by your own sounds.</p>
+            </div>
+        </header>
+
+        <div class="paneles">
+            <section class="panel biblioteca" aria-labelledby="titulo-biblioteca">
+                <div class="encabezado">
+                    <h2 id="titulo-biblioteca">Sound library</h2>
+                    <span id="contador" class="contador">0 audio files</span>
+                </div>
+
+                <div id="zona-subida" class="zona-subida">
+                    <span class="icono-subir" aria-hidden="true">↑</span>
+                    <p><strong>Drag and drop your audio files here</strong></p>
+                    <p class="secundario">MP3, WAV, OGG and other supported formats</p>
+                    <button id="seleccionar" type="button" class="boton boton-secundario">Select files</button>
+                    <input id="archivos" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus,.aiff,.webm" multiple hidden>
+                </div>
+
+                <p id="lista-vacia" class="lista-vacia">Add an audio file to get started.</p>
+                <ul id="lista-sonidos" class="lista-sonidos" aria-label="Available audio files"></ul>
+                <p id="sin-activos" class="ayuda aviso-sin-activos" role="status" hidden>Enable at least one sound to start a session.</p>
+                <p id="ayuda-biblioteca" class="ayuda">Your files are stored in this browser and never sent to a server.</p>
+            </section>
+
+            <section class="panel configuracion" aria-labelledby="titulo-configuracion">
+                <h2 id="titulo-configuracion">Settings</h2>
+                <div class="intervalos">
+                    <div class="campo">
+                        <label for="minimo">Minimum interval</label>
+                        <div class="campo-tiempo">
+                            <input id="minimo" type="number" min="1" max="86400" step="1" value="15" required>
+                            <select id="unidad-minimo" aria-label="Minimum interval unit">
+                                <option value="1" selected>seconds</option>
+                                <option value="60">minutes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label for="maximo">Maximum interval</label>
+                        <div class="campo-tiempo">
+                            <input id="maximo" type="number" min="1" max="86400" step="1" value="20" required>
+                            <select id="unidad-maximo" aria-label="Maximum interval unit">
+                                <option value="1">seconds</option>
+                                <option value="60" selected>minutes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <p id="error-intervalo" class="error" role="alert" hidden></p>
+
+                <div class="campo volumen">
+                    <div class="encabezado">
+                        <label for="volumen">Volume</label>
+                        <output id="valor-volumen" for="volumen">70%</output>
+                    </div>
+                    <input id="volumen" type="range" min="0" max="100" step="1" value="70">
+                </div>
+
+                <label class="opcion">
+                    <input id="sin-repetir" type="checkbox" checked>
+                    <span>Avoid consecutive repeats</span>
+                </label>
+
+                <div class="reproductor">
+                    <div class="estado" id="estado" role="status" aria-live="polite">
+                        <span class="punto-estado" aria-hidden="true"></span>
+                        <span id="texto-estado">Loading sound library…</span>
+                    </div>
+                    <div class="controles">
+                        <button id="iniciar" class="boton boton-principal" type="button" disabled><span aria-hidden="true">▶</span> Start</button>
+                        <button id="pausar" class="boton boton-secundario" type="button" disabled><span aria-hidden="true">II</span> Pause</button>
+                        <button id="detener" class="boton boton-secundario" type="button" disabled><span aria-hidden="true">■</span> Stop</button>
+                    </div>
+                    <p class="ayuda">The next sound will play without warning. Keep this page open during the session.</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></div>
+
+        <dialog id="dialogo-renombrar" class="dialogo-renombrar" aria-labelledby="titulo-renombrar">
+            <form id="form-renombrar">
+                <h2 id="titulo-renombrar">Rename sound</h2>
+                <label for="nuevo-nombre">Sound name</label>
+                <input id="nuevo-nombre" type="text" maxlength="160" required autocomplete="off">
+                <div class="controles-renombrar">
+                    <button id="cancelar-renombrar" class="boton boton-secundario" type="button">Cancel</button>
+                    <button class="boton boton-principal" type="submit">Save</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+</body>
+</html>
